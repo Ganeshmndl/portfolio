@@ -50,8 +50,8 @@ const coreSystems = [
     description:
       "Real-time OPD management system utilizing a moving average algorithm for real-time wait-time estimation.",
     tags: ["React", "Node.js", "FastAPI", "Healthcare"],
-    liveUrl: "https://algocare.vercel.app",
-    githubUrl: "#projects",
+    liveUrl: "https://algocare.onrender.com/",
+    githubUrl: "https://github.com/Ganeshmndl/AlgoCare",
   },
   {
     title: "School Management System",
@@ -60,7 +60,7 @@ const coreSystems = [
       "Production-style platform featuring admin authentication, student database management, teacher CRUD, and fee tracking.",
     tags: ["Node.js", "Express", "SQLite", "Backend"],
     liveUrl: "https://school-management-qyyi.onrender.com/",
-    githubUrl: "#projects",
+    githubUrl: "https://github.com/Ganeshmndl/School-Project",
   },
   {
     title: "Music-Player-Clone",
@@ -69,7 +69,7 @@ const coreSystems = [
       "A pixel-perfect UI clone modeled after Spotify, focusing on modern sidebar navigation and precise card layouts.",
     tags: ["HTML", "CSS", "UI Design"],
     liveUrl: "https://ganeshmndl.github.io/Music-Player-Clone/",
-    githubUrl: "#projects",
+    githubUrl: "https://github.com/Ganeshmndl/My-Project",
   },
 ];
 
@@ -90,7 +90,7 @@ const gameProjects = [
       "Modern strategy game featuring an AI opponent, friend mode, and smooth interactive animations built with Tailwind CSS.",
     tags: ["Tailwind CSS", "AI Logic", "Games"],
     liveUrl: "https://ganeshmndl.github.io/Tic-tac-toe/",
-    githubUrl: "#projects",
+    githubUrl: "https://github.com/Ganeshmndl/Tic-tac-toe",
   },
 ];
 
@@ -425,7 +425,11 @@ function Projects() {
 
           <div className="-mx-5 mt-8 flex snap-x gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0 md:grid md:grid-cols-2 md:overflow-visible md:pb-0">
             {gameProjects.map((project) => (
-              <ProjectCard key={project.title} project={project} variant="game" />
+              <ProjectCard
+                key={project.title}
+                project={project}
+                variant="game"
+              />
             ))}
           </div>
         </div>
