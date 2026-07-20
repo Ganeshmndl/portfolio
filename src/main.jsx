@@ -356,7 +356,7 @@ function Header() {
   );
 }
 
-function ButtonLink({ href, variant = "solid", target, children }) {
+function ButtonLink({ href, variant = "solid", target, download, children }) {
   const isSolid = variant === "solid";
 
   return (
@@ -438,7 +438,7 @@ function Hero() {
                 <FolderKanban size={18} />
                 View Projects
               </ButtonLink>
-              <ButtonLink href="/resume.html" variant="ghost" target="_blank">
+              <ButtonLink href="/Resume.pdf" variant="ghost" download="Ganesh-Mandal-Resume.pdf">
                 <Download size={18} />
                 Download Resume
               </ButtonLink>
