@@ -65,6 +65,23 @@ body {
   transform: scaleX(1);
 }
 
+.typing-cursor {
+  display: inline-block;
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
 .hero-glow {
   background: radial-gradient(
     circle,
@@ -83,8 +100,8 @@ body {
   height: 96%;
   background: radial-gradient(
     circle,
-    rgba(255, 107, 82, 0.26) 0%,
-    rgba(255, 107, 82, 0.12) 34%,
+    rgba(255, 107, 82, 0.2) 0%,
+    rgba(255, 107, 82, 0.09) 34%,
     rgba(27, 34, 44, 0) 70%
   );
   filter: blur(18px);
@@ -102,9 +119,9 @@ body {
     rgba(255, 40, 40, 0.04)
   );
   box-shadow:
-    0 0 48px rgba(255, 107, 82, 0.36),
-    0 0 105px rgba(255, 55, 52, 0.18),
-    inset 0 0 34px rgba(255, 107, 82, 0.12);
+    0 0 36px rgba(255, 107, 82, 0.27),
+    0 0 78px rgba(255, 55, 52, 0.135),
+    inset 0 0 26px rgba(255, 107, 82, 0.09);
 }
 
 .profile-ring::before {
@@ -121,7 +138,7 @@ body {
     rgba(255, 107, 82, 0)
   );
   filter: blur(14px);
-  opacity: 0.36;
+  opacity: 0.27;
   z-index: -1;
 }
 

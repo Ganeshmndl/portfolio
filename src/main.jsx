@@ -1,9 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Atom,
+  UserCheck,
+  Search,
+  ScanFace,
+  Radio,
+  Map,
+  Bell,
+  BarChart3,
   Braces,
+  Globe,
+  FolderKanban,
+  Download,
+  Briefcase,
   Code2,
   Database,
   ExternalLink,
@@ -37,6 +48,51 @@ const skills = [
   { name: "GitHub", icon: GitBranch },
 ];
 
+
+const typingPhrases = [
+  "Full-Stack Developer",
+  "Building AI-Powered Applications",
+  "Agentic AI Developer",
+  "React • Node.js • FastAPI",
+];
+
+const heroSocialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Ganeshmndl",
+    icon: GitBranch,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ganesh-mandal-9b3419300/",
+    icon: Briefcase,
+  },
+  {
+    label: "Email",
+    href: "mailto:ganeshmndl168@gmail.com",
+    icon: Mail,
+  },
+  {
+    label: "Projects",
+    href: "#projects",
+    icon: Globe,
+  },
+];
+
+const heroMetrics = [
+  {
+    icon: String.fromCodePoint(0x1F680),
+    label: "8+ Projects",
+  },
+  {
+    icon: String.fromCodePoint(0x1F916),
+    label: "AI & Full-Stack",
+  },
+  {
+    icon: String.fromCodePoint(0x1F4BC),
+    label: "Agentic AI Intern",
+  },
+];
 const services = [
   { title: "Web Development", icon: Code2 },
   { title: "Android Programming", icon: MonitorSmartphone },
@@ -94,6 +150,72 @@ const gameProjects = [
   },
 ];
 
+const featuredProject = {
+  title: "CrowdCare",
+  subtitle: "AI-Assisted Crowd Safety & Missing Person Management Platform",
+  status: `${String.fromCodePoint(0x1F6A7)} Active Development`,
+  description:
+    "CrowdCare is a full-stack platform designed to improve safety during large public events by helping attendees, committees, and administrators manage missing person reports, found person reports, emergency SOS requests, family coordination, AI-assisted face matching, and event management through dedicated dashboards.",
+  liveUrl: "https://crowd-management-tawny.vercel.app/",
+  githubUrl: "https://github.com/Ganeshmndl/Crowd-Management",
+  stack: [
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "JWT",
+    "Cloudinary",
+    "Leaflet",
+    "Recharts",
+    "face-api.js",
+  ],
+  gallery: [
+    {
+      title: "User Dashboard",
+      src: "/crowdcare-gallery/user-dashboard.png",
+    },
+    {
+      title: "Committee Dashboard",
+      src: "/crowdcare-gallery/committee-dashboard.png",
+    },
+    {
+      title: "Reports Management",
+      src: "/crowdcare-gallery/committe-dashboard1.png",
+    },
+    {
+      title: "AI Match Center",
+      description:
+        "AI-assisted face matching interface that compares missing and found reports using facial similarity, match scoring, and candidate verification workflow.",
+      src: "/crowdcare-gallery/AI-match-center.png",
+    },
+    {
+      title: "Admin Dashboard",
+      src: "/crowdcare-gallery/admin-dashboard.png",
+    },
+    {
+      title: "Analytics Dashboard",
+      src: "/crowdcare-gallery/admin-dashboard.png",
+    },
+    {
+      title: "Event Management",
+      src: "/crowdcare-gallery/event-management.png",
+    },
+  ],
+  features: [
+    { label: "Multi-role Authentication", icon: Braces },
+    { label: "Missing Person Reports", icon: Search },
+    { label: "Found Person Reports", icon: UserCheck },
+    { label: "Committee Dashboard", icon: MonitorSmartphone },
+    { label: "Admin Dashboard", icon: Code2 },
+    { label: "Analytics", icon: BarChart3 },
+    { label: "Interactive Maps", icon: Map },
+    { label: "AI Face Matching", icon: ScanFace },
+    { label: "SOS Center", icon: Radio },
+    { label: "Notifications", icon: Bell },
+  ],
+};
 const stats = [
   { value: 10, suffix: "+", label: "Projects" },
   { value: 95, suffix: "%", label: "Success" },
@@ -140,6 +262,41 @@ function useCountUp(target) {
   return { ref, count };
 }
 
+function useTypewriter(phrases) {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = phrases[phraseIndex];
+    const isComplete = displayText === currentPhrase;
+    const isEmpty = displayText === "";
+    const delay = isComplete && !isDeleting ? 2000 : isDeleting ? 35 : 60;
+
+    const timeoutId = window.setTimeout(() => {
+      if (!isDeleting && isComplete) {
+        setIsDeleting(true);
+        return;
+      }
+
+      if (isDeleting && isEmpty) {
+        setIsDeleting(false);
+        setPhraseIndex((current) => (current + 1) % phrases.length);
+        return;
+      }
+
+      setDisplayText((current) =>
+        isDeleting
+          ? currentPhrase.slice(0, Math.max(current.length - 1, 0))
+          : currentPhrase.slice(0, current.length + 1),
+      );
+    }, delay);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [displayText, isDeleting, phraseIndex, phrases]);
+
+  return displayText;
+}
 function Header() {
   const [open, setOpen] = useState(false);
 
@@ -199,18 +356,20 @@ function Header() {
   );
 }
 
-function ButtonLink({ href, variant = "solid", children }) {
+function ButtonLink({ href, variant = "solid", target, children }) {
   const isSolid = variant === "solid";
 
   return (
     <motion.a
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.98 }}
       href={href}
-      className={`inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-bold transition-colors sm:w-auto ${
+      target={target}
+      rel={target === "_blank" ? "noreferrer" : undefined}
+      className={`inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-bold transition-all duration-200 sm:w-auto ${
         isSolid
-          ? "bg-[#FF6B52] text-white shadow-[0_12px_35px_rgba(255,107,82,0.25)] hover:bg-[#ff7b65]"
-          : "border border-[#FF6B52] text-white hover:bg-[#FF6B52]/10"
+          ? "bg-[#FF6B52] text-white shadow-[0_12px_35px_rgba(255,107,82,0.25)] hover:bg-[#ff7b65] hover:shadow-[0_16px_42px_rgba(255,107,82,0.32)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6B52]/70"
+          : "border border-[#FF6B52] text-white hover:bg-[#FF6B52]/10 hover:shadow-[0_16px_42px_rgba(255,107,82,0.12)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6B52]/70"
       }`}
     >
       {children}
@@ -219,6 +378,8 @@ function ButtonLink({ href, variant = "solid", children }) {
 }
 
 function Hero() {
+  const typedText = useTypewriter(typingPhrases);
+
   return (
     <section
       id="home"
@@ -232,23 +393,75 @@ function Hero() {
             transition={{ duration: 0.7 }}
             className="order-1 text-center lg:col-span-7 lg:text-left"
           >
-            <p className="mb-3 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-[#54E6C7]/25 bg-[#54E6C7]/10 px-4 py-2 text-xs font-bold text-[#54E6C7] shadow-[0_0_28px_rgba(84,230,199,0.08)] lg:mx-0"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#54E6C7] shadow-[0_0_16px_rgba(84,230,199,0.8)]" />
+              Available for Opportunities
+            </motion.div>
+
+            <p className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
               Hello<span className="text-[#FF6B52]">.</span>
             </p>
-            <h1 className="text-2xl font-medium leading-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 text-3xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
               I'm{" "}
-              <span className="underline decoration-[#FF6B52] decoration-2 underline-offset-8">
+              <span className="font-black underline decoration-[#FF6B52] decoration-2 underline-offset-8">
                 Ganesh
               </span>
             </h1>
-            <p className="mt-5 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
-              Full-Stack Developer
+            <p className="mt-6 flex h-[7.5rem] items-start justify-center text-3xl font-black leading-tight text-white sm:h-[7rem] sm:text-5xl lg:h-[8.5rem] lg:justify-start lg:text-6xl">
+              {typedText}
+              <span className="typing-cursor ml-1 text-[#FF6B52]">|</span>
             </p>
-            <div className="mt-9 grid gap-4 sm:inline-flex sm:grid-cols-none">
-              <ButtonLink href="#contacts">Got a project?</ButtonLink>
-              <ButtonLink href="#about" variant="ghost">
-                My resume
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#94A3B8] sm:text-lg lg:mx-0">
+              I build scalable full-stack applications and AI-powered solutions
+              that solve real-world problems using modern technologies.
+            </p>
+            <div className="mx-auto mt-6 grid w-full max-w-2xl grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:justify-center lg:mx-0 lg:justify-start">
+              {heroMetrics.map(({ icon, label }) => (
+                <motion.div
+                  key={label}
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  className="inline-flex items-center justify-center gap-2 border border-white/10 bg-white/[0.035] px-3.5 py-2 text-xs font-bold text-white/85 shadow-[0_10px_28px_rgba(0,0,0,0.12)] transition-colors duration-200 hover:border-[#54E6C7]/35 hover:bg-white/[0.055] sm:justify-start"
+                >
+                  <span>{icon}</span>
+                  <span>{label}</span>
+                </motion.div>
+              ))}
+            </div>
+            <div className="mt-8 grid gap-4 sm:inline-flex sm:grid-cols-none">
+              <ButtonLink href="#projects">
+                <FolderKanban size={18} />
+                View Projects
               </ButtonLink>
+              <ButtonLink href="/resume.html" variant="ghost" target="_blank">
+                <Download size={18} />
+                Download Resume
+              </ButtonLink>
+            </div>
+
+            <div className="mt-7 flex justify-center gap-3 lg:justify-start">
+              {heroSocialLinks.map(({ label, href, icon: Icon }) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  whileHover={{ y: -3, scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="hero-social group relative grid h-11 w-11 place-items-center border border-white/10 bg-white/[0.03] text-white/75 transition-colors duration-200 hover:border-[#54E6C7]/60 hover:text-[#54E6C7] hover:shadow-[0_12px_35px_rgba(84,230,199,0.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#54E6C7]/70"
+                >
+                  <Icon size={18} />
+                  <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap border border-white/10 bg-[#202832] px-2.5 py-1 text-xs font-bold text-white opacity-0 shadow-[0_12px_35px_rgba(0,0,0,0.25)] transition-opacity duration-200 group-hover:opacity-100">
+                    {label}
+                  </span>
+                </motion.a>
+              ))}
             </div>
           </motion.div>
 
@@ -391,6 +604,8 @@ function Projects() {
           </h2>
         </div>
 
+        <FeaturedProject project={featuredProject} />
+
         <div className="mt-14">
           <div className="flex items-end justify-between gap-5">
             <div>
@@ -438,6 +653,273 @@ function Projects() {
   );
 }
 
+function FeaturedProject({ project }) {
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
+  const gallery = project.gallery ?? [];
+
+  const showPreviousImage = () => {
+    setActiveImage((current) =>
+      current === 0 ? gallery.length - 1 : current - 1,
+    );
+  };
+
+  const showNextImage = () => {
+    setActiveImage((current) =>
+      current === gallery.length - 1 ? 0 : current + 1,
+    );
+  };
+
+  useEffect(() => {
+    if (!isGalleryOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setIsGalleryOpen(false);
+      if (event.key === "ArrowLeft") showPreviousImage();
+      if (event.key === "ArrowRight") showNextImage();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [gallery.length, isGalleryOpen]);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ type: "spring", stiffness: 240, damping: 24 }}
+      className="relative mt-14 overflow-hidden border border-[#54E6C7]/20 bg-[#202832]/90 p-6 shadow-[0_18px_70px_rgba(84,230,199,0.08)] sm:p-8 lg:p-10"
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#54E6C7]/45 to-transparent" />
+      <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 translate-x-1/3 -translate-y-1/3 rounded-full bg-[#54E6C7]/10 blur-3xl" />
+
+      <div className="relative z-10 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#54E6C7]">
+            Featured Project
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#94A3B8]">
+            The project I&apos;m currently developing and continuously improving.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <span className="border border-[#54E6C7]/30 bg-[#54E6C7]/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#54E6C7]">
+              {project.status}
+            </span>
+          </div>
+
+          <h3 className="mt-6 text-4xl font-black text-white sm:text-5xl">
+            {project.title}
+          </h3>
+          <p className="mt-3 text-lg font-bold leading-8 text-white/90">
+            {project.subtitle}
+          </p>
+          <p className="mt-5 max-w-3xl text-sm leading-7 text-[#94A3B8]">
+            {project.description}
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 bg-[#54E6C7] px-6 text-sm font-bold text-[#1B222C] shadow-[0_12px_35px_rgba(84,230,199,0.2)] transition-colors hover:bg-[#7af0d6]"
+            >
+              <ExternalLink size={18} />
+              Live Demo
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 border border-[#54E6C7]/60 px-6 text-sm font-bold text-white transition-colors hover:bg-[#54E6C7]/10"
+            >
+              <GitBranch size={18} />
+              GitHub
+            </motion.a>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              type="button"
+              onClick={() => setIsGalleryOpen(true)}
+              className="inline-flex h-12 items-center justify-center gap-2 border border-[#54E6C7]/60 px-6 text-sm font-bold text-white transition-colors hover:bg-[#54E6C7]/10"
+            >
+              {String.fromCodePoint(0x1F5BC)} Gallery
+            </motion.button>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-semibold text-white/80"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative min-h-[330px] overflow-hidden border border-white/10 bg-[#1B222C] p-5 shadow-[inset_0_0_55px_rgba(84,230,199,0.06)] sm:min-h-[410px]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(84,230,199,0.18),transparent_45%)]" />
+          <div className="relative z-10 h-full min-h-[290px] border border-white/10 bg-white/[0.025] p-4 sm:min-h-[370px]">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#54E6C7]">
+                  CrowdCare
+                </p>
+                <p className="mt-1 text-sm text-white/75">
+                  Safety Operations Console
+                </p>
+              </div>
+              <span className="h-3 w-3 rounded-full bg-[#54E6C7] shadow-[0_0_22px_rgba(84,230,199,0.75)]" />
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {project.features.map(({ label, icon: Icon }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-3 border border-white/10 bg-[#202832]/80 p-3 text-sm font-semibold text-white/85"
+                >
+                  <Icon size={18} className="shrink-0 text-[#54E6C7]" />
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <CrowdCareGalleryModal
+        images={gallery}
+        activeImage={activeImage}
+        isOpen={isGalleryOpen}
+        onClose={() => setIsGalleryOpen(false)}
+        onPrevious={showPreviousImage}
+        onNext={showNextImage}
+        onSelect={setActiveImage}
+      />
+    </motion.div>
+  );
+}
+
+function CrowdCareGalleryModal({
+  images,
+  activeImage,
+  isOpen,
+  onClose,
+  onPrevious,
+  onNext,
+  onSelect,
+}) {
+  const currentImage = images[activeImage];
+
+  return (
+    <AnimatePresence>
+      {isOpen && currentImage && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0B1118]/85 p-4 backdrop-blur-md sm:p-6"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 18 }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            className="relative w-full max-w-6xl overflow-hidden rounded-lg border border-[#54E6C7]/25 bg-[#202832] p-4 shadow-[0_25px_90px_rgba(0,0,0,0.55)] sm:p-5"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="Close gallery"
+              onClick={onClose}
+              className="absolute right-4 top-4 z-20 grid h-10 w-10 place-items-center rounded-md border border-white/10 bg-[#1B222C]/90 text-white/80 transition-colors hover:border-[#54E6C7]/60 hover:text-[#54E6C7]"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="mb-4 pr-12">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#54E6C7]">
+                CrowdCare Gallery
+              </p>
+              <h3 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+                {currentImage.title}
+              </h3>
+            </div>
+
+            <div className="relative overflow-hidden rounded-md border border-white/10 bg-[#1B222C]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={currentImage.src}
+                  src={currentImage.src}
+                  alt={`${currentImage.title} screenshot`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.015 }}
+                  transition={{ duration: 0.22 }}
+                  className="h-[48vh] w-full object-contain sm:h-[62vh]"
+                />
+              </AnimatePresence>
+
+              <button
+                type="button"
+                aria-label="Previous screenshot"
+                onClick={onPrevious}
+                className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-md border border-white/10 bg-[#1B222C]/85 text-2xl font-bold text-white/85 backdrop-blur transition-colors hover:border-[#54E6C7]/60 hover:text-[#54E6C7]"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="Next screenshot"
+                onClick={onNext}
+                className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-md border border-white/10 bg-[#1B222C]/85 text-2xl font-bold text-white/85 backdrop-blur transition-colors hover:border-[#54E6C7]/60 hover:text-[#54E6C7]"
+              >
+                ›
+              </button>
+            </div>
+
+            <div className="mt-4 flex gap-3 overflow-x-auto pb-1">
+              {images.map((image, index) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  onClick={() => onSelect(index)}
+                  className={`min-w-[150px] rounded-md border p-1 text-left transition-colors ${
+                    activeImage === index
+                      ? "border-[#54E6C7] bg-[#54E6C7]/10"
+                      : "border-white/10 bg-white/[0.03] hover:border-[#54E6C7]/50"
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt={`${image.title} thumbnail`}
+                    className="h-20 w-full rounded-sm object-cover"
+                  />
+                  <span className="mt-2 block px-1 pb-1 text-xs font-bold text-white/85">
+                    {image.title}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
 function ProjectCard({ project, variant = "core" }) {
   const Icon = project.icon;
   const isGame = variant === "game";
@@ -533,7 +1015,7 @@ function Contacts() {
               polished frontend builds.
             </p>
           </div>
-          <ButtonLink href="mailto:ganesh@example.com">
+          <ButtonLink href="mailto:ganeshmndl168@gmail.com">
             <Mail size={18} />
             Contact Me
           </ButtonLink>
