@@ -504,7 +504,7 @@ function SkillsRibbon() {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
-      className="-mt-8 grid grid-cols-2 gap-2 bg-white/[0.02] p-3 sm:grid-cols-4 lg:grid-cols-8 lg:gap-0 lg:px-6 lg:py-5"
+      className="mt-8 grid grid-cols-2 gap-2 bg-white/[0.02] p-3 sm:grid-cols-4 lg:grid-cols-8 lg:gap-0 lg:px-6 lg:py-5"
     >
       {skills.map(({ name, icon: Icon }) => (
         <div
